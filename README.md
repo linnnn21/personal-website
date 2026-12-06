@@ -4,6 +4,7 @@ A three-language (Kazakh / Russian / English), responsive, accessible personal w
 
 - **Live site:** https://alinaten.nfy.fyi
 - **Hosting:** InfinityFree (free subdomain, HTTPS via InfinityFree system-wide certificate)
+- **Design:** dark portfolio, metallic headlines, neon icons (iteration 3, after owner feedback on v1 and v2)
 - **Stack:** plain HTML5, CSS3, vanilla JavaScript. No frameworks, no build step, no external dependencies.
 
 ## Structure
@@ -14,9 +15,11 @@ css/style.css       All styles, responsive breakpoints at 980px and 480px
 js/translations.js  ALL site text in kk / ru / en (content separated from layout)
 js/main.js          Language switching, mobile menu, course filter, form validation, animations
 favicon.svg         Site icon (own drawing)
+assets/img/         One owner photo (background removed, EXIF/GPS metadata stripped)
+assets/fonts/       Montserrat (SIL Open Font License 1.1), self-hosted
 .htaccess           HTTP→HTTPS redirect, UTF-8, 404 page, security headers
 robots.txt
-docs/               Mermaid diagrams (sitemap, use case, sequence, components)
+docs/               Mermaid diagrams, check-keys.js (translation check), prerender-ru.py (no-JS fallback text)
 AGENTS.md           Instructions for AI coding agents
 ```
 
@@ -39,4 +42,4 @@ Upload all files (including `.htaccess`) into `htdocs/` via InfinityFree File Ma
 No cookies, no analytics, no server-side storage. The contact form validates input in the browser and opens the visitor's email app (`mailto:`); nothing is sent to a server. No phone number, address, grades, student ID or documents are published.
 
 ## License
-Code: MIT (see LICENSE). All text and the drawn SVG graphics are original. Emoji icons are rendered by the visitor's system font. No third-party code or images are used.
+Code: MIT (see LICENSE). All text and SVG graphics are original. The only photo is the owner's own, published with her consent; the background (with other people) was removed. Font: Montserrat, SIL OFL 1.1 (assets/fonts/OFL-Montserrat.txt).

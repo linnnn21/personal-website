@@ -5,23 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.title">Алина Тен — студентка KBTU, Информационные системы</title>
   <meta name="description" data-i18n-attr="content:meta.description" content="Личный сайт Алины Тен: учёба в KBTU, предметы, интересы и планы.">
-  <meta name="theme-color" content="#0d0b1e">
+  <meta name="theme-color" content="#050505">
   <script>document.documentElement.classList.add("js");</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/montserrat-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="nav.skip">Перейти к содержанию</a>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
 
+  <!-- reusable neon icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-neon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7ff"/><stop offset=".5" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff4fd8"/></linearGradient>
+      <linearGradient id="g-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <symbol id="i-mountain" viewBox="0 0 64 64"><path d="M4 54 L24 18 L34 34 L42 24 L60 54Z" fill="url(#g-neon)"/><path d="M24 18 L18 29 L24 26 L28 31 L31 28Z" fill="#fff"/><path d="M4 54 L24 18 L34 34 L42 24 L60 54Z" fill="url(#g-gloss)" opacity=".5"/></symbol>
+    <symbol id="i-film" viewBox="0 0 64 64"><rect x="6" y="22" width="52" height="34" rx="6" fill="url(#g-neon)"/><path d="M6 12 L56 6 L58 18 L8 24Z" fill="url(#g-neon)"/><path d="M14 11l6 11M26 9.5l6 11M38 8l6 11" stroke="#0b0b0b" stroke-width="3"/><path d="M27 31 L41 39 L27 47Z" fill="#fff"/><rect x="6" y="22" width="52" height="14" rx="6" fill="url(#g-gloss)" opacity=".5"/></symbol>
+    <symbol id="i-gym" viewBox="0 0 64 64"><rect x="4" y="22" width="10" height="20" rx="3" fill="url(#g-neon)"/><rect x="50" y="22" width="10" height="20" rx="3" fill="url(#g-neon)"/><rect x="13" y="16" width="9" height="32" rx="3" fill="url(#g-neon)"/><rect x="42" y="16" width="9" height="32" rx="3" fill="url(#g-neon)"/><rect x="22" y="29" width="20" height="6" rx="3" fill="#fff"/><rect x="13" y="16" width="9" height="14" rx="3" fill="url(#g-gloss)" opacity=".6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="42" rx="8" fill="url(#g-neon)"/><path d="M22 22l-8 7 8 7M42 22l8 7-8 7M35 18l-6 22" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="52" width="16" height="6" rx="3" fill="url(#g-neon)"/><rect x="4" y="8" width="56" height="18" rx="8" fill="url(#g-gloss)" opacity=".5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 64 64"><path d="M32 4 C34 22 42 30 60 32 C42 34 34 42 32 60 C30 42 22 34 4 32 C22 30 30 22 32 4Z" fill="url(#g-neon)"/><path d="M32 4 C34 22 42 30 60 32 L4 32 C22 30 30 22 32 4Z" fill="url(#g-gloss)" opacity=".5"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 64 64"><path d="M2 26 L32 12 L62 26 L32 40Z" fill="url(#g-neon)"/><path d="M14 32 V46 C14 52 50 52 50 46 V32 L32 41Z" fill="url(#g-neon)"/><path d="M56 28 V44" stroke="#fff" stroke-width="3"/><circle cx="56" cy="46" r="3.5" fill="#fff"/><path d="M2 26 L32 12 L62 26Z" fill="url(#g-gloss)" opacity=".5"/></symbol>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
   <header class="site-header" id="top">
     <nav class="nav" aria-label="Main" data-i18n-attr="aria-label:nav.label">
-      <a class="logo" href="#home" aria-label="Alina Ten — home">AT<span>.</span></a>
-
+      <a class="logo" href="#home" aria-label="Alina Ten — home">ALINA<span>.</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links"
-              data-i18n-attr="aria-label:nav.menu" aria-label="Меню">
+              aria-label="Меню" data-i18n-attr="aria-label:nav.menu">
         <span></span><span></span><span></span>
       </button>
-
       <ul class="nav-links" id="nav-links">
         <li><a href="#about" data-i18n="nav.about">Обо мне</a></li>
         <li><a href="#education" data-i18n="nav.education">Образование</a></li>
@@ -31,7 +48,6 @@
         <li><a href="#plans" data-i18n="nav.plans">Планы</a></li>
         <li><a href="#contact" data-i18n="nav.contact">Контакты</a></li>
       </ul>
-
       <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.lang">
         <button type="button" data-lang="kk" lang="kk" aria-label="Қазақша">ҚАЗ</button>
         <button type="button" data-lang="ru" lang="ru" aria-label="Русский">РУС</button>
@@ -41,96 +57,82 @@
   </header>
 
   <main id="main">
-    <!-- HERO -->
+    <!-- ============ HERO ============ -->
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="stars" aria-hidden="true"></div>
-      <div class="hero-content">
-        <p class="eyebrow reveal" data-i18n="hero.eyebrow">Привет, меня зовут</p>
-        <h1 id="hero-title" class="reveal"><span data-i18n="hero.name">Алина Тен</span></h1>
-        <p class="hero-sub reveal" data-i18n="hero.sub">Студентка 3 курса KBTU · Информационные системы</p>
-        <p class="hero-text reveal" data-i18n="hero.text">Изучаю, как данные, программы и сети работают вместе внутри организаций. В свободное время — горы, кино и спортзал.</p>
-        <div class="hero-actions reveal">
-          <a class="btn btn-primary" href="#about" data-i18n="hero.cta1">Узнать больше</a>
-          <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta2">Связаться</a>
+      <h1 id="hero-title" class="giant"><span class="line" data-i18n="hero.big">Привет, я Алина</span></h1>
+      <img class="hero-cut" id="hero-cut" src="assets/img/portrait-cut.webp" width="730" height="1468"
+           alt="Портрет Алины Тен" data-i18n-attr="alt:img.portrait" fetchpriority="high">
+      <svg class="float f1" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>
+      <svg class="float f2" aria-hidden="true" focusable="false"><use href="#i-cap"/></svg>
+      <div class="hero-bottom">
+        <div class="hero-left">
+          <p class="hero-small" data-i18n="hero.sub">Студентка 3 курса KBTU · Информационные системы</p>
+          <p class="typing"><span class="typed" id="typed"></span><span class="caret" aria-hidden="true"></span></p>
         </div>
-      </div>
-      <svg class="mountains" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path class="m m1" d="M0 260 L120 170 L210 220 L330 110 L450 210 L560 140 L690 230 L800 120 L930 200 L1050 90 L1180 190 L1300 130 L1440 210 L1440 400 L0 400Z"/>
-        <path class="snow" d="M330 110 L300 138 L318 134 L332 146 L346 132 L362 138Z M1050 90 L1018 122 L1038 116 L1052 130 L1066 116 L1084 122Z M800 120 L776 144 L792 140 L804 150 L816 140 L828 143Z"/>
-        <path class="m m2" d="M0 300 L140 230 L260 280 L400 200 L520 270 L660 210 L780 290 L900 220 L1040 280 L1170 210 L1300 270 L1440 230 L1440 400 L0 400Z"/>
-        <path class="m m3" d="M0 350 L180 300 L330 340 L500 290 L680 345 L860 300 L1020 350 L1200 305 L1440 345 L1440 400 L0 400Z"/>
-      </svg>
-      <a class="scroll-hint" href="#about" aria-label="Scroll down" data-i18n-attr="aria-label:hero.scroll"><span></span></a>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <h2 id="about-title" class="section-title reveal"><span class="num">01</span> <span data-i18n="about.title">Обо мне</span></h2>
-        <div class="about-grid">
-          <div class="avatar reveal" aria-hidden="true">
-            <svg viewBox="0 0 200 200" focusable="false">
-              <defs>
-                <linearGradient id="av" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f0abfc"/>
-                </linearGradient>
-              </defs>
-              <circle cx="100" cy="100" r="96" fill="url(#av)" opacity=".18"/>
-              <path d="M20 150 L70 85 L95 115 L125 70 L180 150Z" fill="url(#av)"/>
-              <path d="M125 70 L113 86 L122 84 L127 92 L133 84 L139 86Z" fill="#fff" opacity=".9"/>
-              <circle cx="150" cy="55" r="10" fill="#fde68a"/>
-              <text x="100" y="185" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="22" fill="#ede9fe">AT</text>
-            </svg>
-          </div>
-          <div class="about-text reveal">
-            <p data-i18n="about.p1">Я учусь на 3 курсе Казахстанско-Британского технического университета (KBTU) в Школе информационных технологий и инженерии по специальности «Информационные системы».</p>
-            <p data-i18n="about.p2">Мне интересно, как из программирования, баз данных, сетей и архитектуры предприятия складываются системы, которыми пользуются реальные люди и компании.</p>
-            <p data-i18n="about.p3">Вне учёбы я хожу в горы, смотрю фильмы и сериалы и занимаюсь в тренажёрном зале.</p>
-            <ul class="facts">
-              <li><strong data-i18n="about.f1k">Университет</strong><span>KBTU</span></li>
-              <li><strong data-i18n="about.f2k">Курс</strong><span data-i18n="about.f2v">3</span></li>
-              <li><strong data-i18n="about.f3k">Город</strong><span data-i18n="about.f3v">Алматы</span></li>
-              <li><strong data-i18n="about.f4k">Языки</strong><span data-i18n="about.f4v">Казахский, русский, английский</span></li>
-            </ul>
-          </div>
-        </div>
+        <a class="btn btn-grad magnetic" href="#contact" data-i18n="hero.cta2">Связаться</a>
       </div>
     </section>
 
-    <!-- EDUCATION -->
-    <section class="section alt" id="education" aria-labelledby="edu-title">
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section dark about" id="about" aria-labelledby="about-title">
+      <svg class="float a1" aria-hidden="true" focusable="false"><use href="#i-mountain"/></svg>
+      <svg class="float a2" aria-hidden="true" focusable="false"><use href="#i-code"/></svg>
+      <svg class="float a3" aria-hidden="true" focusable="false"><use href="#i-film"/></svg>
+      <svg class="float a4" aria-hidden="true" focusable="false"><use href="#i-gym"/></svg>
+      <div class="center">
+        <h2 id="about-title" class="metal big-title reveal" data-i18n="about.title">Обо мне</h2>
+        <p class="about-lead reveal" data-i18n="about.p1">Я учусь на 3 курсе Казахстанско-Британского технического университета (KBTU) в Школе информационных технологий и инженерии по специальности «Информационные системы».</p>
+        <p class="reveal" data-i18n="about.p2">Мне интересно, как из программирования, баз данных, сетей и архитектуры предприятия складываются системы, которыми пользуются реальные люди и компании.</p>
+        <ul class="stats reveal">
+          <li><strong class="count" data-to="3">3</strong><span data-i18n="stats.year">курс в KBTU</span></li>
+          <li><strong class="count" data-to="21">21</strong><span data-i18n="stats.courses">пройденных предметов</span></li>
+          <li><strong class="count" data-to="3">3</strong><span data-i18n="stats.langs">языка</span></li>
+        </ul>
+        <a class="btn btn-grad magnetic reveal" href="#contact" data-i18n="hero.cta2">Связаться</a>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION (white, numbered) ============ -->
+    <section class="section light" id="education" aria-labelledby="edu-title">
       <div class="container">
-        <h2 id="edu-title" class="section-title reveal"><span class="num">02</span> <span data-i18n="edu.title">Образование</span></h2>
-        <ol class="timeline">
+        <h2 id="edu-title" class="dark-title reveal" data-i18n="edu.title">Образование</h2>
+        <ol class="numbered">
           <li class="reveal">
-            <span class="dot" aria-hidden="true"></span>
-            <p class="when" data-i18n="edu.kbtu.when">2024 — сейчас</p>
-            <h3 data-i18n="edu.kbtu.name">Казахстанско-Британский технический университет (KBTU)</h3>
-            <p class="where" data-i18n="edu.kbtu.school">Школа информационных технологий и инженерии</p>
-            <p data-i18n="edu.kbtu.desc">Бакалавриат, образовательная программа «Информационные системы». Сейчас 3 курс.</p>
+            <span class="num">01</span>
+            <div>
+              <h3 data-i18n="edu.kbtu.name">Казахстанско-Британский технический университет (KBTU)</h3>
+              <p class="meta">2024 — <span data-i18n="edu.now">сейчас</span> · <span data-i18n="edu.kbtu.school">Школа информационных технологий и инженерии</span></p>
+              <p data-i18n="edu.kbtu.desc">Бакалавриат, образовательная программа «Информационные системы». Сейчас 3 курс.</p>
+            </div>
           </li>
           <li class="reveal">
-            <span class="dot" aria-hidden="true"></span>
-            <p class="when">2019 — 2024</p>
-            <h3 data-i18n="edu.s2.name">Специализированная школа-интернат «Дарын»</h3>
-            <p data-i18n="edu.s2.desc">Профильное обучение в специализированной школе для одарённых учеников. После окончания поступила в KBTU.</p>
+            <span class="num">02</span>
+            <div>
+              <h3 data-i18n="edu.s2.name">Специализированная школа-интернат «Дарын»</h3>
+              <p class="meta">2019 — 2024</p>
+              <p data-i18n="edu.s2.desc">Профильное обучение в специализированной школе для одарённых учеников. После окончания поступила в KBTU.</p>
+            </div>
           </li>
           <li class="reveal">
-            <span class="dot" aria-hidden="true"></span>
-            <p class="when">2013 — 2019</p>
-            <h3 data-i18n="edu.s1.name">Школа №31 имени Баумана</h3>
-            <p class="where" data-i18n="edu.s1.city">г. Тараз</p>
-            <p data-i18n="edu.s1.desc">Начальная и основная школа.</p>
+            <span class="num">03</span>
+            <div>
+              <h3 data-i18n="edu.s1.name">Школа №31 имени Баумана</h3>
+              <p class="meta">2013 — 2019 · <span data-i18n="edu.s1.city">г. Тараз</span></p>
+              <p data-i18n="edu.s1.desc">Начальная и основная школа.</p>
+            </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- COURSES -->
-    <section class="section" id="courses" aria-labelledby="courses-title">
+    <!-- ============ COURSES (dark cards) ============ -->
+    <section class="section dark" id="courses" aria-labelledby="courses-title">
       <div class="container">
-        <h2 id="courses-title" class="section-title reveal"><span class="num">03</span> <span data-i18n="courses.title">Пройденные предметы</span></h2>
-        <p class="lead reveal" data-i18n="courses.lead">Избранные дисциплины, которые я уже прошла в KBTU.</p>
+        <h2 id="courses-title" class="metal big-title reveal" data-i18n="courses.title">Пройденные предметы</h2>
+        <p class="center-text reveal" data-i18n="courses.lead">Избранные дисциплины, которые я уже прошла в KBTU.</p>
         <div class="filters reveal" role="group" aria-label="Filter" data-i18n-attr="aria-label:courses.filter">
           <button type="button" class="chip active" data-filter="all" aria-pressed="true" data-i18n="courses.all">Все</button>
           <button type="button" class="chip" data-filter="prog" aria-pressed="false" data-i18n="courses.prog">Программирование</button>
@@ -138,41 +140,42 @@
           <button type="button" class="chip" data-filter="math" aria-pressed="false" data-i18n="courses.math">Математика</button>
           <button type="button" class="chip" data-filter="lang" aria-pressed="false" data-i18n="courses.lang">Языки и гуманитарные</button>
         </div>
-        <ul class="cards" id="course-list"><!-- filled by main.js from translations --></ul>
+        <p class="sr-only" id="course-count" role="status" aria-live="polite"></p>
+        <ul class="courses" id="course-list"><!-- filled by main.js --></ul>
       </div>
     </section>
 
-    <!-- LIFE / HOBBIES -->
-    <section class="section alt" id="life" aria-labelledby="life-title">
+    <!-- ============ HOBBIES (white, numbered + icons) ============ -->
+    <section class="section light" id="life" aria-labelledby="life-title">
       <div class="container">
-        <h2 id="life-title" class="section-title reveal"><span class="num">04</span> <span data-i18n="life.title">Хобби и активности</span></h2>
-        <div class="hobbies">
-          <article class="hobby reveal">
-            <div class="hobby-icon" aria-hidden="true">🏔️</div>
-            <h3 data-i18n="life.h1.t">Горы</h3>
-            <p data-i18n="life.h1.d">Хожу в походы в горы рядом с Алматы. Это лучший способ перезагрузиться после учёбы.</p>
-          </article>
-          <article class="hobby reveal">
-            <div class="hobby-icon" aria-hidden="true">🎬</div>
-            <h3 data-i18n="life.h2.t">Фильмы и сериалы</h3>
-            <p data-i18n="life.h2.d">Люблю смотреть фильмы и сериалы разных жанров, а потом обсуждать их с друзьями.</p>
-          </article>
-          <article class="hobby reveal">
-            <div class="hobby-icon" aria-hidden="true">🏋️‍♀️</div>
-            <h3 data-i18n="life.h3.t">Тренажёрный зал</h3>
-            <p data-i18n="life.h3.d">Регулярно тренируюсь в зале: это помогает держать дисциплину и энергию.</p>
-          </article>
-        </div>
+        <h2 id="life-title" class="dark-title reveal" data-i18n="life.title">Хобби и активности</h2>
+        <ol class="numbered with-icon">
+          <li class="reveal">
+            <span class="num">01</span>
+            <div><h3 data-i18n="life.h1.t">Горы</h3><p data-i18n="life.h1.d">Хожу в походы в горы рядом с Алматы: поднималась на пик Фурманова (3053 м), была на Большом Алматинском озере. Это лучший способ перезагрузиться после учёбы.</p></div>
+            <svg class="row-icon" aria-hidden="true" focusable="false"><use href="#i-mountain"/></svg>
+          </li>
+          <li class="reveal">
+            <span class="num">02</span>
+            <div><h3 data-i18n="life.h2.t">Фильмы и сериалы</h3><p data-i18n="life.h2.d">Люблю смотреть фильмы и сериалы разных жанров, а потом обсуждать их с друзьями.</p></div>
+            <svg class="row-icon" aria-hidden="true" focusable="false"><use href="#i-film"/></svg>
+          </li>
+          <li class="reveal">
+            <span class="num">03</span>
+            <div><h3 data-i18n="life.h3.t">Тренажёрный зал</h3><p data-i18n="life.h3.d">Регулярно тренируюсь в зале: это помогает держать дисциплину и энергию.</p></div>
+            <svg class="row-icon" aria-hidden="true" focusable="false"><use href="#i-gym"/></svg>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- SKILLS & PROJECTS -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
+    <!-- ============ SKILLS + PROJECT (dark) ============ -->
+    <section class="section dark" id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <h2 id="skills-title" class="section-title reveal"><span class="num">05</span> <span data-i18n="skills.title">Навыки и проекты</span></h2>
-        <div class="skills-grid">
+        <h2 id="skills-title" class="metal big-title reveal" data-i18n="skills.title">Навыки и проекты</h2>
+        <div class="skill-cols">
           <div class="reveal">
-            <h3 data-i18n="skills.sub1">Чему я научилась на учёбе</h3>
+            <h3 class="label" data-i18n="skills.sub1">Чему я научилась на учёбе</h3>
             <ul class="tags">
               <li data-i18n="skills.s1">Программирование</li>
               <li data-i18n="skills.s2">ООП и проектирование</li>
@@ -184,82 +187,98 @@
               <li data-i18n="skills.s8">Статистика</li>
               <li>Git &amp; GitHub</li>
             </ul>
-            <h3 data-i18n="skills.sub2">Языки</h3>
+          </div>
+          <div class="reveal">
+            <h3 class="label" data-i18n="skills.sub2">Языки</h3>
             <ul class="tags">
               <li data-i18n="skills.l1">Казахский</li>
               <li data-i18n="skills.l2">Русский</li>
               <li data-i18n="skills.l3">Английский (B2)</li>
             </ul>
           </div>
-          <article class="project reveal">
-            <p class="project-label" data-i18n="skills.plabel">Проект</p>
-            <h3 data-i18n="skills.p1.t">Этот сайт</h3>
-            <p data-i18n="skills.p1.d">Трёхъязычный адаптивный сайт-визитка, сделанный с помощью AI-ассистента по полному циклу: требования → дизайн → код → тестирование → запуск на InfinityFree.</p>
-            <ul class="tags small"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>i18n</li></ul>
-            <a class="link" href="https://github.com/linnnn21/personal-website" target="_blank" rel="noopener noreferrer" data-i18n="skills.p1.link">Исходный код на GitHub ↗</a>
-          </article>
         </div>
-      </div>
-    </section>
 
-    <!-- PLANS -->
-    <section class="section alt" id="plans" aria-labelledby="plans-title">
-      <div class="container">
-        <h2 id="plans-title" class="section-title reveal"><span class="num">06</span> <span data-i18n="plans.title">Планы на будущее</span></h2>
-        <div class="plans">
-          <div class="plan reveal"><span class="plan-step">01</span><h3 data-i18n="plans.1.t">Закончить бакалавриат</h3><p data-i18n="plans.1.d">Успешно завершить программу «Информационные системы» в KBTU.</p></div>
-          <div class="plan reveal"><span class="plan-step">02</span><h3 data-i18n="plans.2.t">Стажировка</h3><p data-i18n="plans.2.d">Получить первый опыт в ИТ-компании и понять, какое направление мне ближе всего.</p></div>
-          <div class="plan reveal"><span class="plan-step">03</span><h3 data-i18n="plans.3.t">Профессия</h3><p data-i18n="plans.3.d">Развиваться в сторону анализа систем и данных — на стыке бизнеса и технологий.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <h2 id="contact-title" class="section-title reveal"><span class="num">07</span> <span data-i18n="contact.title">Контакты</span></h2>
-        <div class="contact-grid">
-          <div class="reveal">
-            <p class="lead" data-i18n="contact.lead">Есть вопрос или предложение? Напишите мне — форма откроет ваше почтовое приложение с готовым письмом.</p>
-            <ul class="contact-links">
-              <li><a href="mailto:alinaten2103@gmail.com">✉️ alinaten2103@gmail.com</a></li>
-              <li><a href="https://github.com/linnnn21" target="_blank" rel="noopener noreferrer">💻 github.com/linnnn21</a></li>
-            </ul>
-            <div class="privacy" id="privacy">
-              <h3 data-i18n="privacy.title">Конфиденциальность</h3>
-              <p data-i18n="privacy.text">Этот сайт не использует cookies, аналитику и не хранит ваши данные. Форма ничего не отправляет на сервер — она только открывает ваше почтовое приложение. Я публикую только ту информацию о себе, которой готова поделиться: без телефона, адреса, оценок и документов.</p>
+        <article class="project reveal">
+          <header class="project-head">
+            <span class="num small">01</span>
+            <div>
+              <span class="label" data-i18n="skills.plabel">Проект</span>
+              <h3 data-i18n="skills.p1.t">Этот сайт</h3>
+            </div>
+            <a class="pill-link" href="https://github.com/linnnn21/personal-website" target="_blank" rel="noopener noreferrer" data-i18n="skills.p1.link">Исходный код на GitHub ↗</a>
+          </header>
+          <div class="project-body">
+            <div class="code-window" aria-hidden="true">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <pre><code><span class="c-k">const</span> langs = [<span class="c-s">"kk"</span>, <span class="c-s">"ru"</span>, <span class="c-s">"en"</span>];
+<span class="c-k">function</span> <span class="c-f">applyLang</span>(lang) {
+  document.documentElement.lang = lang;
+  <span class="c-f">render</span>(TRANSLATIONS[lang]);
+}</code></pre>
+            </div>
+            <div class="project-text">
+              <p data-i18n="skills.p1.d">Трёхъязычный адаптивный сайт-визитка, сделанный с помощью AI-ассистента по полному циклу: требования → дизайн → код → тестирование → запуск на InfinityFree.</p>
+              <ul class="tags small"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>i18n</li><li>InfinityFree</li></ul>
             </div>
           </div>
+        </article>
+      </div>
+    </section>
 
-          <form class="contact-form reveal" id="contact-form" novalidate>
-            <div class="field">
-              <label for="cf-name" data-i18n="form.name">Имя</label>
-              <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="cf-name-err">
-              <p class="error" id="cf-name-err" aria-live="polite"></p>
-            </div>
-            <div class="field">
-              <label for="cf-email" data-i18n="form.email">Ваш email</label>
-              <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="cf-email-err">
-              <p class="error" id="cf-email-err" aria-live="polite"></p>
-            </div>
-            <div class="field">
-              <label for="cf-msg" data-i18n="form.message">Сообщение</label>
-              <textarea id="cf-msg" name="message" rows="5" maxlength="1000" required aria-describedby="cf-msg-err"></textarea>
-              <p class="error" id="cf-msg-err" aria-live="polite"></p>
-            </div>
-            <button class="btn btn-primary" type="submit" data-i18n="form.send">Отправить</button>
-            <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
-          </form>
+    <!-- ============ PLANS (white numbered) ============ -->
+    <section class="section light" id="plans" aria-labelledby="plans-title">
+      <div class="container">
+        <h2 id="plans-title" class="dark-title reveal" data-i18n="plans.title">Планы на будущее</h2>
+        <ol class="numbered">
+          <li class="reveal"><span class="num">01</span><div><h3 data-i18n="plans.1.t">Закончить бакалавриат</h3><p data-i18n="plans.1.d">Успешно завершить программу «Информационные системы» в KBTU.</p></div></li>
+          <li class="reveal"><span class="num">02</span><div><h3 data-i18n="plans.2.t">Стажировка</h3><p data-i18n="plans.2.d">Получить первый опыт в ИТ-компании и понять, какое направление мне ближе всего.</p></div></li>
+          <li class="reveal"><span class="num">03</span><div><h3 data-i18n="plans.3.t">Профессия</h3><p data-i18n="plans.3.d">Развиваться в сторону анализа систем и данных — на стыке бизнеса и технологий.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section dark contact" id="contact" aria-labelledby="contact-title">
+      <svg class="float c1" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>
+      <div class="container contact-grid">
+        <div>
+          <h2 id="contact-title" class="metal big-title left reveal" data-i18n="contact.title">Контакты</h2>
+          <p class="reveal" data-i18n="contact.lead">Есть вопрос или предложение? Напишите мне — форма откроет ваше почтовое приложение с готовым письмом.</p>
+          <ul class="contact-links reveal">
+            <li><a href="mailto:alinaten2103@gmail.com"><span class="label">Email</span>alinaten2103@gmail.com</a></li>
+            <li><a href="https://github.com/linnnn21" target="_blank" rel="noopener noreferrer"><span class="label">GitHub</span>github.com/linnnn21</a></li>
+          </ul>
+          <div class="privacy reveal" id="privacy">
+            <h3 class="label" data-i18n="privacy.title">Конфиденциальность</h3>
+            <p data-i18n="privacy.text">Этот сайт не использует cookies, аналитику и не хранит ваши данные. Форма ничего не отправляет на сервер — она только открывает ваше почтовое приложение. Я публикую только ту информацию о себе, которой готова поделиться: без телефона, адреса, оценок и документов.</p>
+          </div>
         </div>
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="field">
+            <label for="cf-name" data-i18n="form.name">Имя</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="cf-name-err">
+            <p class="error" id="cf-name-err"></p>
+          </div>
+          <div class="field">
+            <label for="cf-email" data-i18n="form.email">Ваш email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="cf-email-err">
+            <p class="error" id="cf-email-err"></p>
+          </div>
+          <div class="field">
+            <label for="cf-msg" data-i18n="form.message">Сообщение</label>
+            <textarea id="cf-msg" name="message" rows="5" maxlength="1000" required aria-describedby="cf-msg-err"></textarea>
+            <p class="error" id="cf-msg-err"></p>
+          </div>
+          <button class="btn btn-grad" type="submit" data-i18n="form.send">Отправить</button>
+          <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <p>© <span id="year">2026</span> <span data-i18n="hero.name">Алина Тен</span> · <span data-i18n="footer.made">Сделано с помощью AI в рамках курса Software Engineering, KBTU</span></p>
-      <a href="#top" class="to-top" data-i18n="footer.top">Наверх ↑</a>
-    </div>
+    <p>© <span id="year">2026</span> <span data-i18n="hero.name">Алина Тен</span> · <span data-i18n="footer.made">Сделано с помощью AI в рамках курса Software Engineering, KBTU</span></p>
+    <a href="#top" class="to-top" data-i18n="footer.top">Наверх ↑</a>
   </footer>
 
   <noscript><p class="noscript">JavaScript is disabled: the page is shown in Russian only. / JavaScript өшірулі. / JavaScript отключён.</p></noscript>

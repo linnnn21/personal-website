@@ -9,6 +9,7 @@
   var STORAGE_KEY = "site-lang";
   var CONTACT_EMAIL = "alinaten2103@gmail.com";
   var currentLang = DEFAULT_LANG;
+  var REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- safe storage (may be blocked in private mode) ---------- */
   function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
@@ -53,6 +54,8 @@
     });
 
     renderCourses();
+    renderMarquee();
+    startTyping();
     clearFormErrors();
     storeSet(STORAGE_KEY, lang);
 
@@ -71,16 +74,22 @@
     if (!Array.isArray(items)) return;
     var labels = { prog: t("courses.prog"), sys: t("courses.sys"), math: t("courses.math"), lang: t("courses.lang") };
     list.innerHTML = "";
-    items.forEach(function (c) {
+    items.forEach(function (c, i) {
       var li = document.createElement("li");
-      li.className = "card" + (activeFilter !== "all" && c.cat !== activeFilter ? " hidden" : "");
+      li.className = "course" + (activeFilter !== "all" && c.cat !== activeFilter ? " hidden" : "");
       li.dataset.cat = c.cat;
-      var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = labels[c.cat] || "";
+      var tag = document.createElement("span"); tag.className = "tag";
+      tag.textContent = (i < 9 ? "0" : "") + (i + 1) + " — " + (labels[c.cat] || "");
       var h = document.createElement("h3"); h.textContent = c.title;
       var p = document.createElement("p"); p.textContent = c.desc;
       li.appendChild(tag); li.appendChild(h); li.appendChild(p);
       list.appendChild(li);
     });
+  }
+
+  function announceCount(n) {
+    var out = document.getElementById("course-count");
+    if (out) out.textContent = t("courses.count").replace("{n}", n);
   }
 
   function initFilters() {
@@ -92,9 +101,13 @@
           c.classList.toggle("active", on);
           c.setAttribute("aria-pressed", String(on));
         });
-        document.querySelectorAll("#course-list .card").forEach(function (card) {
-          card.classList.toggle("hidden", activeFilter !== "all" && card.dataset.cat !== activeFilter);
+        var shown = 0;
+        document.querySelectorAll("#course-list .course").forEach(function (card) {
+          var hide = activeFilter !== "all" && card.dataset.cat !== activeFilter;
+          card.classList.toggle("hidden", hide);
+          if (!hide) shown++;
         });
+        announceCount(shown);
       });
     });
   }
@@ -117,16 +130,17 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
 
     // header style + parallax on scroll
-    var hero = document.querySelector(".hero");
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.addEventListener("scroll", function () {
+    var bar = document.getElementById("progress");
+    var cut = document.getElementById("hero-cut");
+    function onScroll() {
       var y = window.scrollY;
       header.classList.toggle("scrolled", y > 20);
-      if (!reduce && hero && y < window.innerHeight) {
-        hero.style.setProperty("--p1", (y * 0.25) + "px");
-        hero.style.setProperty("--p2", (y * 0.12) + "px");
-      }
-    }, { passive: true });
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar) bar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+      if (!REDUCE && cut && y < window.innerHeight) cut.style.setProperty("--hy", (y * 0.18) + "px");
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
 
     // highlight current section in the menu
     if ("IntersectionObserver" in window) {
@@ -137,7 +151,7 @@
           if (en.isIntersecting && map[en.target.id]) {
             Object.keys(map).forEach(function (k) { map[k].classList.remove("active"); map[k].removeAttribute("aria-current"); });
             map[en.target.id].classList.add("active");
-            map[en.target.id].setAttribute("aria-current", "true");
+            map[en.target.id].setAttribute("aria-current", "location");
           }
         });
       }, { rootMargin: "-45% 0px -50% 0px" });
@@ -147,24 +161,7 @@
 
   /* ---------- stars & reveal animations ---------- */
   function initEffects() {
-    var stars = document.querySelector(".stars");
-    if (stars) {
-      var frag = document.createDocumentFragment();
-      for (var i = 0; i < 90; i++) {
-        var s = document.createElement("span");
-        s.className = "star";
-        s.style.left = (Math.random() * 100) + "%";
-        s.style.top = (Math.random() * 65) + "%";
-        var size = Math.random() < 0.15 ? 3 : (Math.random() < 0.5 ? 2 : 1);
-        s.style.width = s.style.height = size + "px";
-        s.style.setProperty("--d", (2 + Math.random() * 4) + "s");
-        s.style.setProperty("--delay", (Math.random() * 4) + "s");
-        frag.appendChild(s);
-      }
-      stars.appendChild(frag);
-    }
-
-    var items = document.querySelectorAll(".reveal");
+    var items = document.querySelectorAll(".reveal, .reveal-img");
     if (!("IntersectionObserver" in window)) {
       items.forEach(function (el) { el.classList.add("visible"); });
       return;
@@ -175,6 +172,91 @@
       });
     }, { threshold: 0.12 });
     items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- typing effect in hero ---------- */
+  var typeTimer = null;
+  function startTyping() {
+    var el = document.getElementById("typed");
+    if (!el) return;
+    clearTimeout(typeTimer);
+    var phrases = t("hero.typing");
+    if (!Array.isArray(phrases) || !phrases.length) phrases = [t("hero.sub")];
+    if (REDUCE) { el.textContent = phrases[0]; return; }
+    var pi = 0, ci = 0, deleting = false;
+    (function step() {
+      var full = phrases[pi];
+      ci += deleting ? -1 : 1;
+      el.textContent = full.slice(0, ci);
+      var delay = deleting ? 30 : 65;
+      if (!deleting && ci === full.length) { deleting = true; delay = 1800; }
+      else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; delay = 350; }
+      typeTimer = setTimeout(step, delay);
+    })();
+  }
+
+  /* ---------- marquee ticker ---------- */
+  function renderMarquee() {
+    var track = document.getElementById("marquee");
+    if (!track) return;
+    var words = t("marquee");
+    if (!Array.isArray(words)) return;
+    track.innerHTML = "";
+    for (var k = 0; k < 2; k++) {           // two copies for a seamless loop
+      words.forEach(function (w) {
+        var s = document.createElement("span"); s.textContent = w; track.appendChild(s);
+      });
+    }
+  }
+
+  /* ---------- 3D tilt on photos (mouse only) ---------- */
+  function initTilt() {
+    if (REDUCE || !window.matchMedia("(hover: hover)").matches) return;
+    document.querySelectorAll(".tilt").forEach(function (el) {
+      el.addEventListener("mousemove", function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = "perspective(600px) rotateY(" + (x * 12) + "deg) rotateX(" + (-y * 12) + "deg) scale(1.03)";
+      });
+      el.addEventListener("mouseleave", function () { el.style.transform = ""; });
+    });
+  }
+
+  /* ---------- cursor glow + magnetic buttons (mouse only) ---------- */
+  function initPointerFx() {
+    if (REDUCE || !window.matchMedia("(hover: hover)").matches) return;
+    var glow = document.querySelector(".cursor-glow");
+    window.addEventListener("mousemove", function (e) {
+      if (glow) { glow.style.setProperty("--mx", e.clientX + "px"); glow.style.setProperty("--my", e.clientY + "px"); }
+    }, { passive: true });
+    document.querySelectorAll(".magnetic").forEach(function (b) {
+      b.addEventListener("mousemove", function (e) {
+        var r = b.getBoundingClientRect();
+        var x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+        b.style.transform = "translate(" + x * 0.25 + "px," + y * 0.35 + "px)";
+      });
+      b.addEventListener("mouseleave", function () { b.style.transform = ""; });
+    });
+  }
+
+  /* ---------- count-up numbers ---------- */
+  function initCounters() {
+    var els = document.querySelectorAll(".count");
+    if (REDUCE || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var el = en.target, to = parseInt(el.dataset.to, 10), start = null;
+        (function tick(ts) {
+          if (!start) start = ts;
+          var p = Math.min((ts - start) / 1200, 1);
+          el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(tick);
+        })(performance.now());
+      });
+    }, { threshold: 0.6 });
+    els.forEach(function (el) { el.textContent = "0"; io.observe(el); });
   }
 
   /* ---------- contact form ---------- */
@@ -236,8 +318,8 @@
         "&body=" + encodeURIComponent(body);
       status.textContent = t("form.ok");
       status.className = "form-status";
+      // form is NOT reset: if no email app opens, the visitor keeps the text
       window.location.href = href;
-      form.reset();
     });
 
     // re-validate a field when the user leaves it after an error
@@ -257,6 +339,9 @@
     initFilters();
     initNav();
     initEffects();
+    initTilt();
+    initPointerFx();
+    initCounters();
     initForm();
     applyLang(detectLang());
   });
