@@ -1,0 +1,17 @@
+flowchart LR
+  V(("Visitor<br/>(recruiter, teacher, student)"))
+  O(("Owner<br/>(Alina)"))
+  subgraph Website["Personal website"]
+    UC1([Read introduction])
+    UC2([Switch language KZ/RU/EN])
+    UC3([View education])
+    UC4([Filter completed courses])
+    UC5([View hobbies, skills, plans])
+    UC6([Send a message via contact form])
+    UC7([Open GitHub link])
+    UC8([Update content in translations.js])
+    UC9([Deploy to InfinityFree])
+  end
+  V --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC7
+  O --- UC8 & UC9
+  UC6 -. "include" .-> V1([Validate input])

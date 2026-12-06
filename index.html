@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">Алина Тен — студентка KBTU, Информационные системы</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Личный сайт Алины Тен: учёба в KBTU, предметы, интересы и планы.">
+  <meta name="theme-color" content="#0d0b1e">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Перейти к содержанию</a>
+
+  <header class="site-header" id="top">
+    <nav class="nav" aria-label="Main" data-i18n-attr="aria-label:nav.label">
+      <a class="logo" href="#home" aria-label="Alina Ten — home">AT<span>.</span></a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links"
+              data-i18n-attr="aria-label:nav.menu" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" data-i18n="nav.about">Обо мне</a></li>
+        <li><a href="#education" data-i18n="nav.education">Образование</a></li>
+        <li><a href="#courses" data-i18n="nav.courses">Предметы</a></li>
+        <li><a href="#life" data-i18n="nav.life">Хобби</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Навыки</a></li>
+        <li><a href="#plans" data-i18n="nav.plans">Планы</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Контакты</a></li>
+      </ul>
+
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.lang">
+        <button type="button" data-lang="kk" lang="kk" aria-label="Қазақша">ҚАЗ</button>
+        <button type="button" data-lang="ru" lang="ru" aria-label="Русский">РУС</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">ENG</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow reveal" data-i18n="hero.eyebrow">Привет, меня зовут</p>
+        <h1 id="hero-title" class="reveal"><span data-i18n="hero.name">Алина Тен</span></h1>
+        <p class="hero-sub reveal" data-i18n="hero.sub">Студентка 3 курса KBTU · Информационные системы</p>
+        <p class="hero-text reveal" data-i18n="hero.text">Изучаю, как данные, программы и сети работают вместе внутри организаций. В свободное время — горы, кино и спортзал.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#about" data-i18n="hero.cta1">Узнать больше</a>
+          <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta2">Связаться</a>
+        </div>
+      </div>
+      <svg class="mountains" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="m m1" d="M0 260 L120 170 L210 220 L330 110 L450 210 L560 140 L690 230 L800 120 L930 200 L1050 90 L1180 190 L1300 130 L1440 210 L1440 400 L0 400Z"/>
+        <path class="snow" d="M330 110 L300 138 L318 134 L332 146 L346 132 L362 138Z M1050 90 L1018 122 L1038 116 L1052 130 L1066 116 L1084 122Z M800 120 L776 144 L792 140 L804 150 L816 140 L828 143Z"/>
+        <path class="m m2" d="M0 300 L140 230 L260 280 L400 200 L520 270 L660 210 L780 290 L900 220 L1040 280 L1170 210 L1300 270 L1440 230 L1440 400 L0 400Z"/>
+        <path class="m m3" d="M0 350 L180 300 L330 340 L500 290 L680 345 L860 300 L1020 350 L1200 305 L1440 345 L1440 400 L0 400Z"/>
+      </svg>
+      <a class="scroll-hint" href="#about" aria-label="Scroll down" data-i18n-attr="aria-label:hero.scroll"><span></span></a>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title" class="section-title reveal"><span class="num">01</span> <span data-i18n="about.title">Обо мне</span></h2>
+        <div class="about-grid">
+          <div class="avatar reveal" aria-hidden="true">
+            <svg viewBox="0 0 200 200" focusable="false">
+              <defs>
+                <linearGradient id="av" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f0abfc"/>
+                </linearGradient>
+              </defs>
+              <circle cx="100" cy="100" r="96" fill="url(#av)" opacity=".18"/>
+              <path d="M20 150 L70 85 L95 115 L125 70 L180 150Z" fill="url(#av)"/>
+              <path d="M125 70 L113 86 L122 84 L127 92 L133 84 L139 86Z" fill="#fff" opacity=".9"/>
+              <circle cx="150" cy="55" r="10" fill="#fde68a"/>
+              <text x="100" y="185" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="22" fill="#ede9fe">AT</text>
+            </svg>
+          </div>
+          <div class="about-text reveal">
+            <p data-i18n="about.p1">Я учусь на 3 курсе Казахстанско-Британского технического университета (KBTU) в Школе информационных технологий и инженерии по специальности «Информационные системы».</p>
+            <p data-i18n="about.p2">Мне интересно, как из программирования, баз данных, сетей и архитектуры предприятия складываются системы, которыми пользуются реальные люди и компании.</p>
+            <p data-i18n="about.p3">Вне учёбы я хожу в горы, смотрю фильмы и сериалы и занимаюсь в тренажёрном зале.</p>
+            <ul class="facts">
+              <li><strong data-i18n="about.f1k">Университет</strong><span>KBTU</span></li>
+              <li><strong data-i18n="about.f2k">Курс</strong><span data-i18n="about.f2v">3</span></li>
+              <li><strong data-i18n="about.f3k">Город</strong><span data-i18n="about.f3v">Алматы</span></li>
+              <li><strong data-i18n="about.f4k">Языки</strong><span data-i18n="about.f4v">Казахский, русский, английский</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section alt" id="education" aria-labelledby="edu-title">
+      <div class="container">
+        <h2 id="edu-title" class="section-title reveal"><span class="num">02</span> <span data-i18n="edu.title">Образование</span></h2>
+        <ol class="timeline">
+          <li class="reveal">
+            <span class="dot" aria-hidden="true"></span>
+            <p class="when" data-i18n="edu.kbtu.when">2024 — сейчас</p>
+            <h3 data-i18n="edu.kbtu.name">Казахстанско-Британский технический университет (KBTU)</h3>
+            <p class="where" data-i18n="edu.kbtu.school">Школа информационных технологий и инженерии</p>
+            <p data-i18n="edu.kbtu.desc">Бакалавриат, образовательная программа «Информационные системы». Сейчас 3 курс.</p>
+          </li>
+          <li class="reveal">
+            <span class="dot" aria-hidden="true"></span>
+            <p class="when">2019 — 2024</p>
+            <h3 data-i18n="edu.s2.name">Специализированная школа-интернат «Дарын»</h3>
+            <p data-i18n="edu.s2.desc">Профильное обучение в специализированной школе для одарённых учеников. После окончания поступила в KBTU.</p>
+          </li>
+          <li class="reveal">
+            <span class="dot" aria-hidden="true"></span>
+            <p class="when">2013 — 2019</p>
+            <h3 data-i18n="edu.s1.name">Школа №31 имени Баумана</h3>
+            <p class="where" data-i18n="edu.s1.city">г. Тараз</p>
+            <p data-i18n="edu.s1.desc">Начальная и основная школа.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="section" id="courses" aria-labelledby="courses-title">
+      <div class="container">
+        <h2 id="courses-title" class="section-title reveal"><span class="num">03</span> <span data-i18n="courses.title">Пройденные предметы</span></h2>
+        <p class="lead reveal" data-i18n="courses.lead">Избранные дисциплины, которые я уже прошла в KBTU.</p>
+        <div class="filters reveal" role="group" aria-label="Filter" data-i18n-attr="aria-label:courses.filter">
+          <button type="button" class="chip active" data-filter="all" aria-pressed="true" data-i18n="courses.all">Все</button>
+          <button type="button" class="chip" data-filter="prog" aria-pressed="false" data-i18n="courses.prog">Программирование</button>
+          <button type="button" class="chip" data-filter="sys" aria-pressed="false" data-i18n="courses.sys">Системы и данные</button>
+          <button type="button" class="chip" data-filter="math" aria-pressed="false" data-i18n="courses.math">Математика</button>
+          <button type="button" class="chip" data-filter="lang" aria-pressed="false" data-i18n="courses.lang">Языки и гуманитарные</button>
+        </div>
+        <ul class="cards" id="course-list"><!-- filled by main.js from translations --></ul>
+      </div>
+    </section>
+
+    <!-- LIFE / HOBBIES -->
+    <section class="section alt" id="life" aria-labelledby="life-title">
+      <div class="container">
+        <h2 id="life-title" class="section-title reveal"><span class="num">04</span> <span data-i18n="life.title">Хобби и активности</span></h2>
+        <div class="hobbies">
+          <article class="hobby reveal">
+            <div class="hobby-icon" aria-hidden="true">🏔️</div>
+            <h3 data-i18n="life.h1.t">Горы</h3>
+            <p data-i18n="life.h1.d">Хожу в походы в горы рядом с Алматы. Это лучший способ перезагрузиться после учёбы.</p>
+          </article>
+          <article class="hobby reveal">
+            <div class="hobby-icon" aria-hidden="true">🎬</div>
+            <h3 data-i18n="life.h2.t">Фильмы и сериалы</h3>
+            <p data-i18n="life.h2.d">Люблю смотреть фильмы и сериалы разных жанров, а потом обсуждать их с друзьями.</p>
+          </article>
+          <article class="hobby reveal">
+            <div class="hobby-icon" aria-hidden="true">🏋️‍♀️</div>
+            <h3 data-i18n="life.h3.t">Тренажёрный зал</h3>
+            <p data-i18n="life.h3.d">Регулярно тренируюсь в зале: это помогает держать дисциплину и энергию.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & PROJECTS -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 id="skills-title" class="section-title reveal"><span class="num">05</span> <span data-i18n="skills.title">Навыки и проекты</span></h2>
+        <div class="skills-grid">
+          <div class="reveal">
+            <h3 data-i18n="skills.sub1">Чему я научилась на учёбе</h3>
+            <ul class="tags">
+              <li data-i18n="skills.s1">Программирование</li>
+              <li data-i18n="skills.s2">ООП и проектирование</li>
+              <li data-i18n="skills.s3">Базы данных и SQL</li>
+              <li data-i18n="skills.s4">Алгоритмы и структуры данных</li>
+              <li data-i18n="skills.s5">HTML, CSS, JavaScript</li>
+              <li data-i18n="skills.s6">Компьютерные сети</li>
+              <li data-i18n="skills.s7">Архитектура предприятия</li>
+              <li data-i18n="skills.s8">Статистика</li>
+              <li>Git &amp; GitHub</li>
+            </ul>
+            <h3 data-i18n="skills.sub2">Языки</h3>
+            <ul class="tags">
+              <li data-i18n="skills.l1">Казахский</li>
+              <li data-i18n="skills.l2">Русский</li>
+              <li data-i18n="skills.l3">Английский (B2)</li>
+            </ul>
+          </div>
+          <article class="project reveal">
+            <p class="project-label" data-i18n="skills.plabel">Проект</p>
+            <h3 data-i18n="skills.p1.t">Этот сайт</h3>
+            <p data-i18n="skills.p1.d">Трёхъязычный адаптивный сайт-визитка, сделанный с помощью AI-ассистента по полному циклу: требования → дизайн → код → тестирование → запуск на InfinityFree.</p>
+            <ul class="tags small"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>i18n</li></ul>
+            <a class="link" href="https://github.com/linnnn21/personal-website" target="_blank" rel="noopener noreferrer" data-i18n="skills.p1.link">Исходный код на GitHub ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="section alt" id="plans" aria-labelledby="plans-title">
+      <div class="container">
+        <h2 id="plans-title" class="section-title reveal"><span class="num">06</span> <span data-i18n="plans.title">Планы на будущее</span></h2>
+        <div class="plans">
+          <div class="plan reveal"><span class="plan-step">01</span><h3 data-i18n="plans.1.t">Закончить бакалавриат</h3><p data-i18n="plans.1.d">Успешно завершить программу «Информационные системы» в KBTU.</p></div>
+          <div class="plan reveal"><span class="plan-step">02</span><h3 data-i18n="plans.2.t">Стажировка</h3><p data-i18n="plans.2.d">Получить первый опыт в ИТ-компании и понять, какое направление мне ближе всего.</p></div>
+          <div class="plan reveal"><span class="plan-step">03</span><h3 data-i18n="plans.3.t">Профессия</h3><p data-i18n="plans.3.d">Развиваться в сторону анализа систем и данных — на стыке бизнеса и технологий.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title" class="section-title reveal"><span class="num">07</span> <span data-i18n="contact.title">Контакты</span></h2>
+        <div class="contact-grid">
+          <div class="reveal">
+            <p class="lead" data-i18n="contact.lead">Есть вопрос или предложение? Напишите мне — форма откроет ваше почтовое приложение с готовым письмом.</p>
+            <ul class="contact-links">
+              <li><a href="mailto:alinaten2103@gmail.com">✉️ alinaten2103@gmail.com</a></li>
+              <li><a href="https://github.com/linnnn21" target="_blank" rel="noopener noreferrer">💻 github.com/linnnn21</a></li>
+            </ul>
+            <div class="privacy" id="privacy">
+              <h3 data-i18n="privacy.title">Конфиденциальность</h3>
+              <p data-i18n="privacy.text">Этот сайт не использует cookies, аналитику и не хранит ваши данные. Форма ничего не отправляет на сервер — она только открывает ваше почтовое приложение. Я публикую только ту информацию о себе, которой готова поделиться: без телефона, адреса, оценок и документов.</p>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contact-form" novalidate>
+            <div class="field">
+              <label for="cf-name" data-i18n="form.name">Имя</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="cf-name-err">
+              <p class="error" id="cf-name-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="cf-email" data-i18n="form.email">Ваш email</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="cf-email-err">
+              <p class="error" id="cf-email-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="cf-msg" data-i18n="form.message">Сообщение</label>
+              <textarea id="cf-msg" name="message" rows="5" maxlength="1000" required aria-describedby="cf-msg-err"></textarea>
+              <p class="error" id="cf-msg-err" aria-live="polite"></p>
+            </div>
+            <button class="btn btn-primary" type="submit" data-i18n="form.send">Отправить</button>
+            <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> <span data-i18n="hero.name">Алина Тен</span> · <span data-i18n="footer.made">Сделано с помощью AI в рамках курса Software Engineering, KBTU</span></p>
+      <a href="#top" class="to-top" data-i18n="footer.top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">JavaScript is disabled: the page is shown in Russian only. / JavaScript өшірулі. / JavaScript отключён.</p></noscript>
+
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

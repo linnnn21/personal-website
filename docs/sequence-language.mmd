@@ -1,0 +1,19 @@
+sequenceDiagram
+  actor U as Visitor
+  participant B as Browser
+  participant M as main.js
+  participant T as translations.js
+  participant S as localStorage
+  U->>B: Opens alinaten.nfy.fyi
+  B->>M: DOMContentLoaded
+  M->>M: detectLang() — ?lang → saved → browser → "ru"
+  M->>S: getItem("site-lang")
+  S-->>M: "kk" (or null)
+  M->>T: read TRANSLATIONS["kk"]
+  M->>B: replace [data-i18n] text, set html lang, title, meta
+  U->>B: Clicks "ENG"
+  B->>M: click event
+  M->>T: read TRANSLATIONS["en"]
+  M->>B: re-render texts + courses, aria-pressed
+  M->>S: setItem("site-lang","en")
+  M->>B: history.replaceState(?lang=en)

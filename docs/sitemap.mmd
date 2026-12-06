@@ -1,0 +1,11 @@
+flowchart TD
+  ROOT["alinaten.nfy.fyi (index.html)"] --> H["#home — Hero + language selector"]
+  ROOT --> A["#about — About me"]
+  ROOT --> E["#education — KBTU, Daryn, School No.31"]
+  ROOT --> C["#courses — Completed courses + filter"]
+  ROOT --> L["#life — Hobbies & activities"]
+  ROOT --> S["#skills — Skills & projects"]
+  ROOT --> P["#plans — Future plans"]
+  ROOT --> K["#contact — Contact form + privacy statement"]
+  ROOT -. "?lang=kk / ru / en" .-> ROOT
+  NF["404.html — Page not found"] --> ROOT

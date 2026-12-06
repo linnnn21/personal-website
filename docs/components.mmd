@@ -1,0 +1,37 @@
+classDiagram
+  class IndexHTML {
+    +sections: home, about, education, courses, life, skills, plans, contact
+    +data-i18n attributes
+  }
+  class StyleCSS {
+    +CSS variables (theme)
+    +responsive breakpoints 980px / 480px
+    +prefers-reduced-motion
+  }
+  class Translations {
+    +kk: Object
+    +ru: Object
+    +en: Object
+  }
+  class MainJS {
+    -currentLang
+    +detectLang()
+    +applyLang(lang)
+    +renderCourses()
+    +initFilters()
+    +initNav()
+    +initEffects()
+    +validate(form)
+    +initForm()
+  }
+  class Htaccess {
+    +HTTPS redirect
+    +ErrorDocument 404
+    +UTF-8, security headers
+  }
+  class NotFoundPage
+  IndexHTML --> StyleCSS : styled by
+  IndexHTML --> MainJS : loads
+  MainJS --> Translations : reads text
+  NotFoundPage --> Translations : reads text
+  Htaccess --> NotFoundPage : routes 404
